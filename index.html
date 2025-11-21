@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ashton Edakkunnathu | Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Handwritten + clean fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Nunito:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <!-- MAIN CARD / LANDING -->
+      <section class="hero">
+        <div class="hero-card">
+          <h1 class="hero-name">Ashton Edakkunnathu</h1>
+
+          <p class="hero-tagline">
+            Programmer by day, curious human by night.
+          </p>
+
+          <div class="hero-graph">
+            <!-- central node already the name; these are the 3 bubbles -->
+            <button class="nav-node" data-open-modal="about-modal">
+              About Me
+            </button>
+            <button class="nav-node" data-open-modal="projects-modal">
+              Projects
+            </button>
+            <button class="nav-node" data-open-modal="experience-modal">
+              Experiences
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BACKDROP FOR MODALS -->
+      <div id="backdrop" class="backdrop hidden"></div>
+
+      <!-- ABOUT MODAL -->
+      <section id="about-modal" class="modal hidden">
+        <div class="modal-inner modal-inner--about">
+          <button class="modal-close" data-close-modal>&times;</button>
+          <div class="about-toggle">
+            <button
+              class="about-toggle__btn about-toggle__btn--active"
+              data-about-mode="day"
+            >
+              Programmer by day
+            </button>
+            <button class="about-toggle__btn" data-about-mode="night">
+              By night
+            </button>
+          </div>
+
+          <!-- Day card -->
+          <div class="about-card about-card--day" data-about-panel="day">
+            <div class="about-card__header">
+              <span class="about-card__title">Programmer by day...</span>
+              <span class="about-card__sun"></span>
+            </div>
+
+            <div class="about-card__body">
+              <div class="about-card__photo">
+                <img
+                  src="assets/profile.jpg"
+                  alt="Photo of Ashton"
+                  class="about-card__img"
+                />
+              </div>
+
+              <div class="about-card__content">
+                <p class="about-card__blurb">
+                  I’m a Computer Science student who enjoys building clear,
+                  well-structured systems – from backend APIs to playful UIs
+                  like this portfolio. I’m especially interested in web
+                  development, developer tools, and using code to automate the
+                  boring stuff.
+                </p>
+
+                <div class="about-card__chips">
+                  <span class="chip">School &amp; coursework</span>
+                  <span class="chip">Side projects</span>
+                  <span class="chip">Career goals</span>
+                  <span class="chip chip--wide">
+                    My professional things (school and aspirations)
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-card__footer">
+              <a
+                href="https://github.com/"
+                target="_blank"
+                class="pill-link"
+                >github</a
+              >
+              <a
+                href="https://www.linkedin.com/"
+                target="_blank"
+                class="pill-link"
+                >linkedin</a
+              >
+              <a href="#" class="pill-link">resume</a>
+              <a href="mailto:you@example.com" class="pill-link">email</a>
+            </div>
+          </div>
+
+          <!-- Night card -->
+          <div class="about-card about-card--night hidden" data-about-panel="night">
+            <div class="about-card__header">
+              <span class="about-card__title">By night...</span>
+              <span class="about-card__moon"></span>
+            </div>
+
+            <div class="about-card__body">
+              <div class="about-card__photo">
+                <!-- could be a fun/casual photo -->
+                <img
+                  src="assets/profile.jpg"
+                  alt="Photo of Ashton"
+                  class="about-card__img"
+                />
+              </div>
+
+              <div class="about-card__content">
+                <p class="about-card__blurb">
+                  When I’m not in “CS mode”, I’m usually exploring music,
+                  tinkering with side ideas, or just driving around and
+                  listening to playlists. This card is for the hobbies,
+                  personality, and everything that doesn’t fit on a resume.
+                </p>
+
+                <div class="about-card__chips">
+                  <span class="chip">Hobbies</span>
+                  <span class="chip">Interests</span>
+                  <span class="chip">Little projects</span>
+                  <span class="chip chip--wide">
+                    Personal things like hobbies and whatnot
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS MODAL -->
+      <section id="projects-modal" class="modal hidden">
+        <div class="modal-inner modal-inner--projects">
+          <button class="modal-close" data-close-modal>&times;</button>
+          <h2 class="modal-title">Projects</h2>
+          <p class="modal-subtitle">
+            Click another card to bring it to the front, like a deck of cards.
+          </p>
+
+          <div id="projects-deck" class="projects-deck"></div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE MODAL -->
+      <section id="experience-modal" class="modal hidden">
+        <div class="modal-inner modal-inner--experience">
+          <button class="modal-close" data-close-modal>&times;</button>
+          <h2 class="modal-title">Experiences</h2>
+          <p class="modal-subtitle">
+            Hover (or tap) an experience to expand and see the full details.
+          </p>
+
+          <div class="experience-card-shell">
+            <h3 class="experience-card-shell__title">Experience</h3>
+            <div id="experience-list" class="experience-list"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

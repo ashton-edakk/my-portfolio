@@ -1,0 +1,556 @@
+:root {
+  --bg: #faf5ef;
+  --ink: #2b2520;
+  --accent: #f5c26b;
+  --accent-soft: #ffe7b4;
+  --border: #332b22;
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.12);
+
+  --about-day-bg: #bfe3ff;
+  --about-night-bg: #2b1747;
+  --about-night-star: #fffdf7;
+  --experience-bg: #b7f4e4;
+  --project-bg: #f0e0d3;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Nunito", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: radial-gradient(circle at top, #fffaf1 0%, #f2e5d8 40%, #f5f2ee 100%);
+  color: var(--ink);
+}
+
+button {
+  font-family: inherit;
+}
+
+/* PAGE LAYOUT */
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.hero {
+  width: 100%;
+  max-width: 1024px;
+}
+
+.hero-card {
+  background: #fffdf7;
+  border-radius: 32px;
+  padding: 3rem 2rem 2.5rem;
+  box-shadow: var(--shadow-soft);
+  border: 2px solid var(--border);
+  position: relative;
+}
+
+.hero-name {
+  font-family: "Gloria Hallelujah", cursive;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  margin: 0;
+}
+
+.hero-tagline {
+  margin-top: 0.25rem;
+  margin-bottom: 2.5rem;
+  font-weight: 400;
+}
+
+/* Graph-like bubble layout */
+
+.hero-graph {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.nav-node {
+  border-radius: 999px;
+  padding: 0.65rem 1.8rem;
+  border: 2px solid var(--border);
+  background: #f7eee2;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 4px 0 #e1d4c6;
+  position: relative;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+
+.nav-node:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #d2c1af;
+  background: #ffe9c9;
+}
+
+.nav-node:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 #d2c1af;
+}
+
+/* BACKDROP + MODAL BASE */
+
+.hidden {
+  display: none !important;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 20, 18, 0.35);
+  backdrop-filter: blur(3px);
+  z-index: 5;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 10;
+}
+
+.modal-inner {
+  width: 100%;
+  max-width: 960px;
+  background: #fffdf7;
+  border-radius: 28px;
+  border: 2px solid var(--border);
+  padding: 1.75rem 1.75rem 2rem;
+  box-shadow: var(--shadow-soft);
+  position: relative;
+}
+
+/* Slight color accent per section */
+
+.modal-inner--projects {
+  background: var(--project-bg);
+}
+
+.modal-inner--experience {
+  background: #e4fff8;
+}
+
+.modal-inner--about {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 1.1rem;
+  border: none;
+  background: transparent;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.modal-title {
+  font-family: "Gloria Hallelujah", cursive;
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.modal-subtitle {
+  margin-top: 0.35rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+/* ABOUT */
+
+.about-toggle {
+  display: inline-flex;
+  border-radius: 999px;
+  padding: 0.15rem;
+  background: #fff6de;
+  border: 1px dashed #b49561;
+  margin-bottom: 1.25rem;
+}
+
+.about-toggle__btn {
+  border: none;
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.about-toggle__btn--active {
+  background: #ffe7b4;
+  font-weight: 700;
+}
+
+/* About cards */
+
+.about-card {
+  border-radius: 28px;
+  padding: 1.5rem 1.5rem 1.3rem;
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  color: var(--ink);
+}
+
+.about-card--day {
+  background: var(--about-day-bg);
+}
+
+.about-card--night {
+  background: var(--about-night-bg);
+  color: #fffdf7;
+}
+
+.about-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.about-card__title {
+  font-family: "Gloria Hallelujah", cursive;
+  font-size: 1.3rem;
+}
+
+.about-card__sun,
+.about-card__moon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.about-card__sun {
+  background: #ffd86b;
+  box-shadow: 0 0 0 6px rgba(255, 245, 201, 0.9);
+}
+
+.about-card__moon {
+  background: transparent;
+  box-shadow: 0 0 0 0;
+}
+
+.about-card__moon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #fffdf7;
+  box-shadow: -8px 0 0 0 #2b1747;
+}
+
+/* tiny stars for night card */
+.about-card--night::before,
+.about-card--night::after {
+  content: "";
+  position: absolute;
+  inset: 1.4rem 1.5rem auto auto;
+  pointer-events: none;
+}
+.about-card--night::before {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--about-night-star);
+  box-shadow: 16px 8px 0 0 var(--about-night-star),
+    32px -6px 0 0 var(--about-night-star), 48px 10px 0 0 var(--about-night-star),
+    62px -3px 0 0 var(--about-night-star);
+}
+.about-card--night::after {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--about-night-star);
+  box-shadow: 10px -6px 0 0 var(--about-night-star),
+    28px 9px 0 0 var(--about-night-star), 46px -4px 0 0 var(--about-night-star);
+}
+
+.about-card__body {
+  display: grid;
+  grid-template-columns: minmax(140px, 180px) minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.about-card__photo {
+  border-radius: 24px;
+  background: #ffffffaa;
+  border: 2px dashed #39475c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.about-card__img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.about-card__blurb {
+  margin-top: 0;
+  font-size: 0.95rem;
+}
+
+.about-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  border: 1px dashed rgba(0, 0, 0, 0.3);
+  background-color: #fffdf7;
+}
+
+.chip--wide {
+  min-width: 230px;
+}
+
+.about-card--night .chip {
+  background: rgba(13, 9, 32, 0.8);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fffdf7;
+}
+
+.about-card__footer {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.pill-link {
+  text-decoration: none;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: #fffdf7;
+  font-size: 0.8rem;
+  color: inherit;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.pill-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+  background: var(--accent-soft);
+}
+
+/* PROJECTS */
+
+.projects-deck {
+  position: relative;
+  min-height: 260px;
+  padding: 2.5rem 2.5rem 2rem;
+  border-radius: 26px;
+  border: 2px solid var(--border);
+  background: var(--project-bg);
+  overflow: hidden;
+}
+
+.project-card {
+  position: absolute;
+  inset: 1.4rem 2rem;
+  background: #fffdf7;
+  border-radius: 24px;
+  border: 2px solid var(--border);
+  padding: 1.3rem 1.5rem 1.4rem;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+  box-shadow: var(--shadow-soft);
+}
+
+.project-card--active {
+  transform: translateX(0) translateY(0) scale(1);
+  z-index: 3;
+  opacity: 1;
+}
+
+.project-card--left {
+  transform: translateX(-26px) translateY(12px) scale(0.95);
+  z-index: 2;
+  opacity: 0.85;
+}
+
+.project-card--right {
+  transform: translateX(26px) translateY(18px) scale(0.9);
+  z-index: 1;
+  opacity: 0.75;
+}
+
+.project-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.project-card__title {
+  font-family: "Gloria Hallelujah", cursive;
+  font-size: 1.3rem;
+}
+
+.project-card__date {
+  font-size: 0.85rem;
+}
+
+.project-card__body {
+  margin-top: 0.8rem;
+  font-size: 0.92rem;
+}
+
+.project-card__tech {
+  margin-top: 0.85rem;
+  font-size: 0.8rem;
+}
+
+.project-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.badge {
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  font-size: 0.7rem;
+  background: #f6efe7;
+}
+
+.project-card__footer {
+  margin-top: 0.9rem;
+}
+
+.project-card__link {
+  font-size: 0.82rem;
+  text-decoration: none;
+  color: #2b4acb;
+}
+
+/* EXPERIENCE */
+
+.experience-card-shell {
+  border-radius: 26px;
+  background: var(--experience-bg);
+  border: 2px solid var(--border);
+  padding: 1.4rem 1.4rem 1.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.experience-card-shell__title {
+  font-family: "Gloria Hallelujah", cursive;
+  font-size: 1.4rem;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* each experience row */
+
+.experience {
+  background: #fffdf7;
+  border-radius: 18px;
+  border: 2px solid var(--border);
+  padding: 0.7rem 1rem;
+  overflow: hidden;
+  max-height: 3.4rem;
+  transition: max-height 0.22s ease, transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.experience:hover {
+  max-height: 12rem;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.experience__summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.experience__role {
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.experience__meta {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.experience__details {
+  margin-top: 0.55rem;
+  font-size: 0.85rem;
+}
+
+.experience__tech {
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+}
+
+.experience__tech span {
+  font-weight: 600;
+}
+
+/* MOBILE */
+
+@media (max-width: 720px) {
+  .hero-card {
+    padding: 2.2rem 1.4rem 1.7rem;
+  }
+
+  .about-card__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .projects-deck {
+    padding: 3rem 1.1rem 2.2rem;
+  }
+
+  .project-card {
+    inset: 1.5rem 0.8rem;
+  }
+
+  .experience {
+    max-height: 4.1rem;
+  }
+}
